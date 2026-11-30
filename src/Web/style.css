@@ -547,16 +547,6 @@ body {
 }
 
 
-#title {
-    max-width: 800px;
-    margin: 40px auto 24px;
-    padding: 28px 40px;
-
-    background: #F7F4EE;
-    border-radius: 26px;
-    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.24);
-}
-
 #title h1 {
     margin: 0 0 12px;
     color: #1B2A5C; /* navy */
@@ -582,7 +572,7 @@ body {
 
 #controls {
     max-width: 800px;
-    margin: 0 auto 24px;
+    margin: 40px auto 24px;
 }
 
 #controls label {
