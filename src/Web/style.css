@@ -1,3 +1,132 @@
+/* Website introduction  */
+#intro {
+    width: 700px;
+    max-width: 100%;
+    min-height: 350px;
+
+    margin: 100px auto 32px;
+    padding: 40px 45px;
+
+    background: rgba(31, 27, 24, 0.92);
+
+    border: 1px solid rgba(199, 195, 188, 0.25);
+    border-radius: 16px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+
+    backdrop-filter: blur(10px);
+
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+
+/* Subtitle */
+#intro .subtitle {
+    text-align: center;
+
+    color: #B9AA91;
+
+    font-size: 13px;
+    font-weight: normal;
+    letter-spacing: 3px;
+
+    margin: 0 0 16px;
+}
+
+
+/* Website title container */
+#title {
+    width: 100%;
+    text-align: center;
+}
+
+
+/* Main website title */
+#title h1 {
+    color: #F7F4EE;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 45px;
+    font-weight: bold;
+    line-height: 1.2;
+
+    margin: 0;
+}
+
+
+/* Thin decorative line */
+#title h1::after {
+    content: "";
+
+    display: block;
+
+    width: 60px;
+    height: 1px;
+
+    background-color: #8D6D46;
+
+    margin: 18px auto;
+}
+
+
+/* Website description */
+#intro .text {
+    max-width: 580px;
+
+    text-align: center;
+    color: #D7CFC1;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    line-height: 1.7;
+
+    margin: 18px auto 0;
+}
+
+/* Navigation instruction */
+#intro .instruction {
+    text-align: center;
+
+    color: #B9AA91;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.5;
+
+    margin: 24px auto 0;
+}
+
+.visual-tab {
+    padding: 12px 16px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.visual-nav {
+    width: fit-content;
+    max-width: 95%;
+    margin: 25px auto 32px;
+    flex-wrap: wrap;
+}
+
+#intro[hidden],
+.visual-panel[hidden] {
+    display: none;
+}
+
+
+/* Chart design */
 :root {
     --brown: #5A493D;
     --espresso: #1F1B18;
@@ -89,19 +218,7 @@ body {
 
     box-shadow: 0 14px 40px rgba(0,0,0,0.24);
 }
-/* 
-.filters {
-    width: 740px;
 
-    padding: 16px 24px;
-
-    background: #F7F4EE;
-
-    border: 1px solid #8D6D46;
-    border-radius: 16px;
-
-    font-family: Georgia, "Times New Roman", serif;
-} */
 
 #chart-section {
     width: 100%;

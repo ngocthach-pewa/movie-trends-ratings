@@ -19,58 +19,58 @@
 <body>
 
     <main class="container">
+        <!-- VISUALIZATION SELECTION -->
+        <nav id="controls" class="visual-nav">
+            <button type="button"
+                class="visual-tab active"
+                data-target="intro">
+                Home
+            </button>
+
+            <button class="visual-tab"
+                data-target="table">
+                Rating Leaderboard
+            </button>
+
+        <button class="visual-tab active"
+                data-target="chart-section">
+                Genre Popularity Visualization
+        </button>
+
+        <button class="visual-tab"
+            data-target="trend-section"
+            disabled>
+            Rating Trend Visualization
+        </button>
+
+        </nav>
 
         <!-- WEBSITE INTRODUCTION -->
-        <section id="intro">
+        <section id="intro" class="visual-panel">
 
             <div id="title">
 
-                <p class="subtitle">THE CINEMA ARCHIVE</p>
+                <p class="subtitle">IMDb Movie Explorer</p>
 
-                <h1>IMDb Movie Explorer</h1>
+                <h1>THE CINEMA ARCHIVE</h1>
 
                 <p class="text">
-                    Explore the cinematic world through
-                    movie genres, ratings and trends
-                    from 2006 to 2016.
+                    Explore the cinematic world through a classical
+                    academic lens. Discover the highest-rated movies,
+                    explore genre popularity and examine rating
+                    trends from 2006 to 2016.
                 </p>
 
+                <p class="instruction">
+                    Select a category from the navigation bar above
+                    to explore the interactive visualizations.
+                </p>
             </div>
-
-            <!-- VISUALIZATION SELECTION -->
-            <div id="controls">
-
-                <label for="visual-select">
-                    Explore the Dataset
-                </label>
-
-                <nav id="controls" class="visual-nav">
-
-                    <button class="visual-tab"
-                    data-target="table">
-                    Rating Leaderboard
-                    </button>
-
-    <button class="visual-tab active"
-            data-target="chart-section">
-        Genre Popularity Visualization
-    </button>
-
-    <button class="visual-tab"
-            data-target="trend-section"
-            disabled>
-        Rating Trend Visualization
-    </button>
-
-</nav>
-
-            </div>
-
         </section>
 
 
         <!-- GENRE POPULARITY VISUALIZATION -->
-        <section id="chart-section" class="visual-panel">
+        <section id="chart-section" class="visual-panel" hidden>
 
     <header class="panel-header">
 
@@ -86,11 +86,11 @@
 
     </header>
 
+    <div id="chart"></div>
+
     <p class="chart-description">
         Percentage of movies belonging to each genre.
     </p>
-
-    <div id="chart"></div>
 
     <p id="chart-note">
         A movie may belong to multiple genres.
