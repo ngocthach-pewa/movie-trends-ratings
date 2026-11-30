@@ -345,7 +345,7 @@ body {
 .tooltip {
     position: fixed;
 
-    max-width: 240px;
+    max-width: 300px;
     padding: 10px 14px;
 
     border-radius: 8px;
