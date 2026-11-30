@@ -218,6 +218,8 @@ svg.selectAll(".rating-point")
         .text(i === 0 ? "HIGHEST" : "LOWEST");
 });
 
+}
+
 // Create one reusable tooltip for the charts
 function getChartTooltip() {
     let tooltip = d3.select("body").select("#my-chart-tooltip");
