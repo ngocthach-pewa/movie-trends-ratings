@@ -545,3 +545,56 @@ body {
 #ranking-table tbody tr:hover {
     background-color: #EDE3D3;
 }
+
+
+#title {
+    max-width: 800px;
+    margin: 40px auto 24px;
+    padding: 28px 40px;
+
+    background: #F7F4EE;
+    border-radius: 26px;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.24);
+}
+
+#title h1 {
+    margin: 0 0 12px;
+    color: #1B2A5C; /* navy */
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 40px;
+}
+
+#title .subtitle {
+    margin: 0 0 6px;
+    color: #8D6D46;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+#title .text {
+    margin: 0;
+    color: #3A3F4B;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+
+#controls {
+    max-width: 800px;
+    margin: 0 auto 24px;
+}
+
+#controls label {
+    display: block;
+    margin-bottom: 10px;
+    color: #F7F4EE;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.visual-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}

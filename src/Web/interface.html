@@ -32,7 +32,7 @@
                 Rating Leaderboard
             </button>
 
-        <button class="visual-tab active"
+        <button class="visual-tab"
                 data-target="chart-section">
                 Genre Popularity Visualization
         </button>
@@ -98,6 +98,41 @@
 
         </section>
 
+                <!-- RATING TREND -->
+        <section id="trend-section" class="visual-panel" hidden>
+
+            <header class="panel-header">
+                <div>
+                    <p class="eyebrow">RATING TREND</p>
+                    <h2 class="panel-title">Average Rating Over Time</h2>
+                </div>
+                <span class="period-label">2006–2016</span>
+            </header>
+
+            <p class="chart-description">
+                Average IMDb rating by release year.
+            </p>
+
+            <div id="rating-chart"></div>
+
+        </section>
+
+
+        <!-- DIRECTOR & ACTOR -->
+        <section id="director-actor-section" class="visual-panel" hidden>
+
+            <header class="panel-header">
+                <div>
+                    <p class="eyebrow">PEOPLE FREQUENCY</p>
+                    <h2 class="panel-title">Director &amp; Actor Frequency</h2>
+                </div>
+                <span class="period-label">2006–2016</span>
+            </header>
+
+            <div id="director-chart"></div>
+            <div id="actor-chart"></div>
+
+        </section>
 
         <!-- RANKING TABLE -->
         <section id="table" class="visual-panel" hidden>
@@ -173,7 +208,7 @@
     </table>
 
 </div>
-
+</section>
     </main>
 
     <!-- Custom Genre Tooltip -->
@@ -197,6 +232,8 @@
     <script src="./js/cleaning.js"></script>
     <script src="./js/analysis.js"></script>
     <script src="./js/genre_popularity.js"></script>
+    <script src="./js/rating_trend.js"></script>
+    <script src="./js/director_actor.js"></script>
     <script src="./js/ranking.js"></script>
     <script src="./js/main.js"></script>
 
