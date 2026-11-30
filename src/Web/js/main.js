@@ -71,6 +71,9 @@ loadCsvRows(URL)
       cleanedData.length
     );
 
+    drawRatingTrend(cleanedData);
+    drawDirectorActor(cleanedData);
+
     // Rating Leaderboard
     setupRanking(
       cleanedData,
