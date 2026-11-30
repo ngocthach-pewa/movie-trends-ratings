@@ -599,12 +599,18 @@ body {
 }
 
 #title .text {
-    margin: 0;
+    width: 100%;
+    max-width: 850px;
+
+    margin: 18px auto 0;
+
+    text-align: center;
+
     color: #3A3F4B;
+    font-family: Georgia, "Times New Roman", serif;
     font-size: 17px;
     line-height: 1.6;
 }
-
 
 #controls {
     max-width: 800px;
