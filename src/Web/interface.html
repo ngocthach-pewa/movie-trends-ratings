@@ -9,10 +9,10 @@
 
     <title>IMDb Movie Explorer</title>
 
-    <!-- CSS -->
+   
     <link rel="stylesheet" href="style.css">
 
-    <!-- D3.js Library -->
+   
     <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 </head>
 
@@ -44,25 +44,25 @@
                     Explore the Dataset
                 </label>
 
-                <select id="visual-select">
+                <nav id="controls" class="visual-nav">
 
-                    <option value="genre">
-                        Genre Popularity Visualization
-                    </option>
+                    <button class="visual-tab"
+                    data-target="table">
+                    Rating Leaderboard
+                    </button>
 
-                    <option value="trend" disabled>
-                        Rating Trend Visualization
-                    </option>
+    <button class="visual-tab active"
+            data-target="chart-section">
+        Genre Popularity Visualization
+    </button>
 
-                    <option value="ranking">
-                        Ranking Table
-                    </option>
+    <button class="visual-tab"
+            data-target="trend-section"
+            disabled>
+        Rating Trend Visualization
+    </button>
 
-                </select>
-
-                <button id="explore-btn">
-                    Explore
-                </button>
+</nav>
 
             </div>
 
@@ -70,77 +70,134 @@
 
 
         <!-- GENRE POPULARITY VISUALIZATION -->
-        <section id="chart-section">
+        <section id="chart-section" class="visual-panel">
 
-            <h2>Genre Popularity</h2>
+    <header class="panel-header">
 
-            <p class="chart-description">
-                Percentage of movies belonging to each genre.
-            </p>
+        <div>
+            <p class="eyebrow">GENRE DISTRIBUTION</p>
 
-            <div id="chart"></div>
+            <h2 id="genre-chart-title">
+                Genre Popularity Visualization
+            </h2>
+        </div>
 
-            <p id="chart-note">
-                A movie may belong to multiple genres.
-            </p>
+        <span class="period-label">2006–2016</span>
+
+    </header>
+
+    <p class="chart-description">
+        Percentage of movies belonging to each genre.
+    </p>
+
+    <div id="chart"></div>
+
+    <p id="chart-note">
+        A movie may belong to multiple genres.
+    </p>
 
         </section>
 
 
         <!-- RANKING TABLE -->
-        <section id="table" hidden>
+        <section id="table" class="visual-panel" hidden>
 
-            <h2>Movie Ranking</h2>
+        <header class="panel-header">
 
-            <p class="chart-description">
-                Discover the highest-rated movies.
-            </p>
+            <div>
+                <p class="eyebrow">RATING LEADERBOARD</p>
+
+                    <h2 id="ranking-title">
+                        Movie Ranking
+                    </h2>
+            </div>
+
+            <span class="period-label">2006–2016</span>
+
+        </header>
+
+        <p class="chart-description">
+        Discover the highest-rated movies based on your preferences.
+        </p>
 
             <div class="filters">
 
-                <input type="search"
-                       id="search-title"
-                       placeholder="Search movie title">
+    <div class="filter-group">
+        <label for="search-title">Movie title</label>
+        <input type="search" id="search-title">
+    </div>
 
-                <select id="filter-genre">
-                    <option value="All">All Genres</option>
-                </select>
+    <div class="filter-group">
+        <label for="filter-actor">Actor</label>
+        <input type="search"
+               id="filter-actor"
+               list="actor-list">
+        <datalist id="actor-list"></datalist>
+    </div>
 
-                <select id="filter-year">
-                    <option value="All">All Years</option>
-                </select>
+    <div class="filter-group">
+        <label for="filter-genre">Genre</label>
+        <select id="filter-genre">
+            <option value="All">All Genres</option>
+        </select>
+    </div>
 
-                <input type="search"
-                       id="filter-actor"
-                       list="actor-list"
-                       placeholder="Search actor">
+    <div class="filter-group">
+        <label for="filter-year">Year</label>
+        <select id="filter-year">
+            <option value="All">All Years</option>
+        </select>
+    </div>
 
-                <datalist id="actor-list"></datalist>
+</div>
 
-            </div>
 
-            <table id="ranking-table">
+<!-- RANKING TABLE -->
 
-                <thead>
-                    <tr>
-                        <th>Rank</th>
-                        <th>Movie</th>
-                        <th>Year</th>
-                        <th>Rating</th>
-                    </tr>
-                </thead>
+<div class="ranking-wrapper">
 
-                <tbody id="ranking-body"></tbody>
+    <table id="ranking-table">
 
-            </table>
+        <thead>
+            <tr>
+                <th>Rank</th>
+                <th>Movie</th>
+                <th>Year</th>
+                <th>Genre</th>
+                <th>Rating</th>
+            </tr>
+        </thead>
 
-        </section>
+        <tbody id="ranking-body"></tbody>
+
+    </table>
+
+</div>
 
     </main>
 
+    <!-- Custom Genre Tooltip -->
+
+<div id="genre-tooltip" class="tooltip" hidden>
+
+    <strong class="tooltip-genre"></strong>
+
+    <div>
+        Number of movies:
+        <span class="tooltip-count"></span>
+    </div>
+
+    <div>
+        Popularity:
+        <span class="tooltip-popularity"></span>
+    </div>
+
+</div>
+
     <script src="./js/cleaning.js"></script>
     <script src="./js/analysis.js"></script>
-    <script src="./js/genre-popularity.js"></script>
+    <script src="./js/genre_popularity.js"></script>
+    <script src="./js/ranking.js"></script>
     <script src="./js/main.js"></script>
 
 </body>

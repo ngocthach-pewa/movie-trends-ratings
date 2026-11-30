@@ -1,42 +1,29 @@
-const URL = "./data/IMDB-Movie-Data.csv";
+function drawGenrePopularity(data, totalMovies) {
 
-// Visualization
-// chart configuration
-const margin = {
-  top: 20,
-  bottom: 70,
-  left: 145,
-  right: 80,
-};
-
+  // 1. Chart configuration
 const width = 800;
-const height = 900;
+const height = 840;
+
+const margin = {
+    top: 20,
+    bottom: 70,
+    left: 145,
+    right: 80
+};
 
 const innerW = width - margin.left - margin.right;
 const innerH = height - margin.top - margin.bottom;
 
-const PALETTE = ["#1F1B18", "#5A493D", "#8D6D46", "#435055", "#786D5E"];
+  const PALETTE = [
+    "#1F1B18",
+    "#5A493D",
+    "#8D6D46",
+    "#435055",
+    "#786D5E"
+  ];
 
-// Color scale
-const color = d3
-  .scaleOrdinal()
-  .domain(newDataset.map(d => d.genre))
-  .range(PALETTE);
 
-const bars = svg.selectAll(".bar")
-  .data(newDataset)
-  .join("rect")
-  .attr("class", "bar")
-  .attr("x", 0)
-  .attr("y", d => yScale(d.genre))
-  .attr("width", d => xScale(d.popularity))
-  .attr("height", yScale.bandwidth())
-  .attr("rx", 9)
-  .attr("fill", d => color(d.genre));
-
-// Draw bar chart
-function drawGenrePopularity(data, totalMovies) {
-
+  // 2. Prepare dataset
   const newDataset = data.map(d => ({
     genre: d.genre,
     count: d.count,
@@ -45,26 +32,33 @@ function drawGenrePopularity(data, totalMovies) {
       : 0
   }));
 
-  // Sort genres alphabetically
+  // Alphabetical order
   newDataset.sort((a, b) =>
     d3.ascending(a.genre, b.genre)
   );
 
+
+  // 3. Color scale
+  const color = d3.scaleOrdinal()
+    .domain(newDataset.map(d => d.genre))
+    .range(PALETTE);
+
+
+  // 4. Create SVG
+  d3.select("#chart").selectAll("*").remove();
 
   const svg = d3.select("#chart")
     .append("svg")
     .attr("width", width)
     .attr("height", height)
     .attr("viewBox", `0 0 ${width} ${height}`)
-    .attr("role", "img")
-    .attr("aria-label", "Movie popularity by genre")
     .append("g")
-    .attr(
-      "transform",
+    .attr("transform",
       `translate(${margin.left}, ${margin.top})`
     );
 
 
+  // 5. X scale
   const maxPopularity =
     d3.max(newDataset, d => d.popularity) || 0;
 
@@ -74,12 +68,14 @@ function drawGenrePopularity(data, totalMovies) {
     .range([0, innerW]);
 
 
+  // 6. Y scale
   const yScale = d3.scaleBand()
     .domain(newDataset.map(d => d.genre))
-    .range([innerH, 0])
+    .range([0, innerH])
     .padding(0.25);
 
 
+  // 7. Gridlines
   const gridlines = d3.axisBottom(xScale)
     .ticks(7)
     .tickSize(-innerH)
@@ -91,42 +87,46 @@ function drawGenrePopularity(data, totalMovies) {
     .call(gridlines);
 
 
+  // 8. Draw bars with rounded right corners
   const bars = svg.selectAll(".bar")
     .data(newDataset)
     .join("path")
     .attr("class", "bar")
+    .attr("d", d => {
 
-    .attr("d", d => roundedBar(
-      0,
-      yScale(d.genre),
-      xScale(d.popularity),
-      yScale.bandwidth(),
-      9
-    ))
+      const x = 0;
+      const y = yScale(d.genre);
+      const w = xScale(d.popularity);
+      const h = yScale.bandwidth();
+      const r = Math.min(9, h / 2, w);
 
+      return `
+        M ${x},${y}
+        H ${x + w - r}
+        Q ${x + w},${y} ${x + w},${y + r}
+        V ${y + h - r}
+        Q ${x + w},${y + h} ${x + w - r},${y + h}
+        H ${x}
+        Z
+      `;
+    })
     .attr("fill", d => color(d.genre));
 
 
+  // 9. Bar labels
   svg.selectAll(".bar-label")
     .data(newDataset)
     .join("text")
     .attr("class", "bar-label")
-
-    .attr("x", d =>
-      xScale(d.popularity) + 10
-    )
-
+    .attr("x", d => xScale(d.popularity) + 10)
     .attr("y", d =>
       yScale(d.genre) + yScale.bandwidth() / 2
     )
-
     .attr("dominant-baseline", "middle")
-
-    .text(d =>
-      d.popularity.toFixed(1) + "%"
-    );
+    .text(d => d.popularity.toFixed(1) + "%");
 
 
+  // 10. X axis
   const xAxis = d3.axisBottom(xScale)
     .ticks(7)
     .tickFormat(d => d + "%")
@@ -138,6 +138,7 @@ function drawGenrePopularity(data, totalMovies) {
     .call(xAxis);
 
 
+  // 11. Y axis
   const yAxis = d3.axisLeft(yScale)
     .tickSize(0)
     .tickPadding(12);
@@ -147,6 +148,7 @@ function drawGenrePopularity(data, totalMovies) {
     .call(yAxis);
 
 
+  // 12. X-axis label
   svg.append("text")
     .attr("class", "axis-label")
     .attr("x", innerW / 2)
@@ -155,6 +157,7 @@ function drawGenrePopularity(data, totalMovies) {
     .text("Popularity (Percentage)");
 
 
+  // 13. Y-axis label
   svg.append("text")
     .attr("class", "axis-label")
     .attr("transform", "rotate(-90)")
@@ -162,4 +165,161 @@ function drawGenrePopularity(data, totalMovies) {
     .attr("y", -120)
     .attr("text-anchor", "middle")
     .text("Movie Genre");
+
+
+  // 14. Tooltip
+  setupGenreInteraction(
+    svg,
+    bars,
+    newDataset,
+    xScale,
+    yScale,
+    innerW
+);
+
+  console.log("Genre Popularity Chart rendered successfully!");
+}
+
+
+// Chart interaction
+function setupGenreInteraction(
+  svg, bars, data, xScale, yScale, innerW
+) {
+
+  const state = {
+    hovered: null
+  };
+
+  const tooltip = d3.select("#genre-tooltip");
+
+
+  // Highlight the hovered bar
+  function applyFocus() {
+
+    const active = state.hovered;
+
+    bars
+      .classed("active",
+        d => d.genre === active
+      )
+      .classed("dimmed",
+        d => active !== null && d.genre !== active
+      );
+  }
+
+
+  // Update hovered genre and tooltip content
+  function setHover(d) {
+
+    state.hovered = d.genre;
+
+    applyFocus();
+
+    tooltip.select(".tooltip-genre")
+      .text(d.genre);
+
+    tooltip.select(".tooltip-count")
+      .text(d.count);
+
+    tooltip.select(".tooltip-popularity")
+      .text(d.popularity.toFixed(1) + "%");
+
+    tooltip.property("hidden", false);
+  }
+
+
+  // Update tooltip position
+  function moveTooltip(event) {
+
+    const gap = 12;
+    const node = tooltip.node();
+
+    let x = event.clientX + gap;
+    let y = event.clientY + gap;
+
+    // Prevent horizontal overflow
+    if (x + node.offsetWidth > window.innerWidth - 8) {
+      x = event.clientX - node.offsetWidth - gap;
+    }
+
+    // Prevent vertical overflow
+    if (y + node.offsetHeight > window.innerHeight - 8) {
+      y = event.clientY - node.offsetHeight - gap;
+    }
+
+    x = Math.max(8, Math.min(
+      x, window.innerWidth - node.offsetWidth - 8
+    ));
+
+    y = Math.max(8, Math.min(
+      y, window.innerHeight - node.offsetHeight - 8
+    ));
+
+    tooltip
+      .style("left", x + "px")
+      .style("top", y + "px");
+  }
+
+
+  // Reset chart and hide tooltip
+  function resetFocus() {
+
+    state.hovered = null;
+
+    applyFocus();
+
+    tooltip.property("hidden", true);
+  }
+
+
+  // Create invisible interaction areas
+  const extraY = Math.min(
+    4,
+    (yScale.step() - yScale.bandwidth()) / 2
+  );
+
+  svg.append("g")
+    .attr("class", "genre-hit-layer")
+    .selectAll("rect")
+    .data(data)
+    .join("rect")
+    .attr("class", "bar-hit")
+
+    .attr("x", 0)
+
+    .attr("y", d =>
+      yScale(d.genre) - extraY
+    )
+
+    .attr("width", d =>
+      Math.min(
+        innerW,
+        xScale(d.popularity)
+      )
+    )
+
+    .attr("height",
+      yScale.bandwidth() + 2 * extraY
+    )
+
+    .on("pointerenter", (event, d) => {
+
+      setHover(d);
+
+      moveTooltip(event);
+
+    })
+
+    .on("pointermove", (event, d) => {
+
+      if (state.hovered !== d.genre) {
+        setHover(d);
+      }
+
+      moveTooltip(event);
+
+    })
+
+    .on("pointerleave pointercancel", resetFocus);
+
 }

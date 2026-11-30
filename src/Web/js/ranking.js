@@ -38,84 +38,41 @@ function filterMovies(data, filters = {}) {
 }
 
 
-function getMovieRanking(data, filters = {}) {
-
-  // Filter movies based on user preferences
-  const filteredMovies = filterMovies(data, filters);
-
-  // Get the top 10 highest-rated movies
-  return getTop10Movies(filteredMovies);
-}
-
-
-function getFilterOptions(data) {
-
-  // Get all unique genres
-  const genres = [...new Set(
-    data.flatMap(movie => movie.genres)
-  )].sort(d3.ascending);
-
-  // Get all unique release years
-  const years = [...new Set(
-    data.map(movie => movie.year)
-  )].sort(d3.descending);
-
-  // Get all unique actors
-  const actors = [...new Set(
-    data.flatMap(movie =>
-      (movie.actors || "")
-        .split(",")
-        .map(actor => actor.trim())
-        .filter(actor => actor !== "")
-    )
-  )].sort(d3.ascending);
-
-  return {
-    genres,
-    years,
-    actors
-  };
-}
-
 
 // Draw ranking table
 function renderRanking(movies) {
 
   const tbody = d3.select("#ranking-body");
 
-  // Remove previous results
   tbody.selectAll("*").remove();
 
-  // Handle empty results
   if (movies.length === 0) {
 
     tbody.append("tr")
       .append("td")
-      .attr("colspan", 4)
+      .attr("colspan", 5)
       .style("text-align", "center")
       .text("No matching movies found.");
 
     return;
   }
 
-  // Create table rows
   const rows = tbody.selectAll("tr")
     .data(movies)
     .join("tr");
 
-  // Ranking position
   rows.append("td")
     .text((d, i) => i + 1);
 
-  // Movie title
   rows.append("td")
     .text(d => d.title);
 
-  // Release year
   rows.append("td")
     .text(d => d.year);
 
-  // IMDb Rating
+  rows.append("td")
+    .text(d => d.genres.join(", "));
+
   rows.append("td")
     .text(d => d.rating.toFixed(1));
 

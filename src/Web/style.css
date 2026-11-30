@@ -1,3 +1,9 @@
+:root {
+    --brown: #5A493D;
+    --espresso: #1F1B18;
+    --grid: #E2DFD9;
+}
+
 .bar {
     transition: opacity 0.2s;
 }
@@ -45,4 +51,380 @@
 
 .grid path {
     display: none;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    background-color: #1F1B18;
+
+    background-image:
+        linear-gradient(
+            rgba(19, 16, 14, 0.48),
+            rgba(19, 16, 14, 0.65)
+        ),
+        url("./image/background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.visual-panel {
+    width: 100%;
+    max-width: 800px;
+    min-height:auto;
+
+    margin: 0 auto 32px;
+
+    padding: 36px 40px 28px;
+
+    background: #FFFFFF;
+
+    border: 1px solid #E2DFD9;
+    border-radius: 26px;
+
+    box-shadow: 0 14px 40px rgba(0,0,0,0.24);
+}
+/* 
+.filters {
+    width: 740px;
+
+    padding: 16px 24px;
+
+    background: #F7F4EE;
+
+    border: 1px solid #8D6D46;
+    border-radius: 16px;
+
+    font-family: Georgia, "Times New Roman", serif;
+} */
+
+#chart-section {
+    width: 100%;
+    max-width: 800px;
+    min-height: 900px;
+
+    margin: 0 auto 32px;
+
+    padding: 28px 32px 24px;
+
+    background: #FFFFFF;
+
+    border-radius: 24px;
+
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.24);
+}
+
+#chart {
+    width: 100%;
+    background: #FFFFFF;
+    overflow-x: auto;
+}
+
+#chart svg {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    margin: 0 auto;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    padding-bottom: 12px;
+    border-bottom: 1px solid #E2DFD9;
+}
+
+.eyebrow {
+    color: #8D6D46;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+
+    margin: 0 0 4px 0;
+}
+
+#genre-chart-title,
+#ranking-title {
+    color: #1F1B18;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    font-weight: bold;
+    line-height: 1.2;
+
+    margin: 0;
+}
+
+.period-label {
+    background-color: #1F1B18;
+    color: #F7F4EE;
+
+    font-size: 16px;
+    padding: 8px 14px;
+    border-radius: 10px;
+
+    margin: 0;
+    white-space: nowrap;
+}
+
+#chart .bar {
+    transition: opacity 70ms ease-out;
+}
+
+#chart .bar.active {
+    opacity: 1;
+}
+
+#chart .bar.dimmed {
+    opacity: 0.35;
+}
+
+#chart .bar-hit {
+    fill: transparent;
+    pointer-events: all;
+    cursor: default;
+}
+
+/* tooltip */
+.tooltip {
+    position: fixed;
+
+    max-width: 240px;
+    padding: 10px 14px;
+
+    border-radius: 8px;
+
+    background: #3B2D24;
+    color: #F5F2EC;
+
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.85rem;
+    line-height: 1.5;
+
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.tooltip strong {
+    display: block;
+    font-size: 0.95rem;
+    color: #E5C99F;
+    margin-bottom: 4px;
+}
+
+.tooltip[hidden] {
+    display: none;
+}
+
+
+/* Ranking filters */
+#table .filters {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    column-gap: 24px;
+    row-gap: 16px;
+
+    margin: 20px 0 24px;
+    padding: 20px;
+
+    background-color: #EDE8DF;
+
+    border: 1px solid #E2DFD9;
+    border-radius: 14px;
+}
+
+
+#table .filter-group {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    min-width: 0;
+}
+
+
+#table .filter-group label {
+    flex-shrink: 0;
+
+    width: 80px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14px;
+    font-weight: bold;
+
+    color: #5A493D;
+}
+
+
+#table .filter-group input,
+#table .filter-group select {
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+    height: 38px;
+
+    padding: 8px 12px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14px;
+
+    color: #1F1B18;
+    background-color: #FFFFFF;
+
+    border: 1px solid #C9BFB0;
+    border-radius: 8px;
+
+    box-sizing: border-box;
+
+    transition: border-color 0.15s ease;
+}
+
+
+#table .filter-group input:hover,
+#table .filter-group select:hover {
+    border-color: #8D6D46;
+}
+
+
+
+#table .filter-group input:focus,
+#table .filter-group select:focus {
+    outline: none;
+
+    border-color: #8D6D46;
+
+    box-shadow: 0 0 0 2px rgba(141, 109, 70, 0.15);
+}
+
+
+
+#table .filter-group select {
+    cursor: pointer;
+}
+
+/* flexibly adjust the wrapper size and layout of the filters follows the screen size */
+@media (max-width: 600px) {
+
+    #table .filters {
+        grid-template-columns: 1fr;
+        padding: 14px;
+    }
+
+}
+
+
+/* Raking table */
+.ranking-wrapper {
+    width: 100%;
+    overflow-x: auto;
+
+    border: 1px solid #E2DFD9;
+    border-radius: 12px;
+}
+
+#ranking-table {
+    width: 100%;
+    min-width: 560px;
+
+    border-collapse: collapse;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14px;
+
+    color: #1F1B18;
+}
+
+
+/* Table header */
+
+#ranking-table thead {
+    background-color: #5A493D;
+    color: #F7F4EE;
+}
+
+#ranking-table th {
+    padding: 14px 12px;
+    text-align: left;
+    font-weight: bold;
+    /* border-bottom: 2px solid #E2DFD9; */
+}
+
+
+/* Table cells */
+
+#ranking-table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #E2DFD9;
+    vertical-align: middle;
+}
+
+
+/* Column width */
+
+#ranking-table th:nth-child(1) {
+    width: 8%;
+}
+
+#ranking-table th:nth-child(2) {
+    width: 32%;
+}
+
+#ranking-table th:nth-child(3) {
+    width: 12%;
+}
+
+#ranking-table th:nth-child(4) {
+    width: 36%;
+}
+
+#ranking-table th:nth-child(5) {
+    width: 12%;
+}
+
+
+/* Rank and Year alignment */
+
+#ranking-table th:nth-child(1),
+#ranking-table td:nth-child(1),
+#ranking-table th:nth-child(3),
+#ranking-table td:nth-child(3),
+#ranking-table th:nth-child(5),
+#ranking-table td:nth-child(5) {
+    text-align: center;
+}
+
+
+/* 
+#ranking-table tbody tr:nth-child(odd) {
+    background-color: #FFFFFF;
+}
+
+#ranking-table tbody tr:nth-child(even) {
+    background-color: #F7F4EE;
+} */
+
+
+#ranking-table td:nth-child(5) {
+    color: #8D6D46;
+    font-weight: bold;
+}
+
+
+#ranking-table tbody tr:hover {
+    background-color: #EDE3D3;
 }
